@@ -1,6 +1,0 @@
-body{font-family:Georgia,serif}
-.remix-nav{position:fixed;left:12px;bottom:12px;z-index:2000;background:#EAE0D5;border:1px solid #19647E;border-radius:4px;padding:.3rem .6rem;font:.9rem Georgia,serif}
-.remix-nav a{color:#19647E!important;text-decoration:none}
-.remix-nav a:hover{text-decoration:underline}
-#title-card a{color:#19647E;font-weight:bold}
-:focus-visible{outline:3px solid #19647E;outline-offset:2px}

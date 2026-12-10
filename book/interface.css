@@ -1,0 +1,9 @@
+/* Minimal Paged.js screen preview (swap in your own interface.css if you prefer) */
+:root { --pagedjs-crop-color: black; --pagedjs-crop-stroke: 1px; }
+@media screen, pagedjs-ignore {
+  body { background: whitesmoke; }
+  .pagedjs_pages { display: flex; width: calc(var(--pagedjs-width) * 2); flex-wrap: wrap; margin: 0 auto; }
+  .pagedjs_page { background: white; box-shadow: 0 0 0 1px #cfcfcf; margin: 10mm 0 0; flex: 0 0 auto; }
+  .pagedjs_first_page { margin-left: var(--pagedjs-width); }
+  .pagedjs_page:last-of-type { margin-bottom: 10mm; }
+}

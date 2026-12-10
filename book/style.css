@@ -1,0 +1,23 @@
+/* Book layout: from the examples at https://pagedjs.org/documentation */
+body { counter-reset: countChapter; }
+@page { size: A5; }
+@page:left { margin-left: 25mm; margin-right: 18mm; @top-left { content: counter(page); } }
+@page:right { margin-left: 18mm; margin-right: 25mm; @top-right { content: counter(page); } }
+@page:first { @top-right { content: ''; } }
+p { text-align: justify; }
+h2 { break-before: right; counter-increment: countChapter; }
+h2::before { content: "Chapter " counter(countChapter); display: block; font-size: 75%; font-variant: all-small-caps; margin-top: 30mm; }
+h1 { margin-top: 30mm; text-align: center; font-size: 16mm; }
+subtitle { text-align: center; break-after: page; font-size: 10mm; display: block; }
+
+/* Forgotten text: ghost letters show as dots, ghost words are faint */
+.gw { opacity: 0.08; }
+.gc::before { content: "."; }
+
+/* Remember button: reveals what was forgotten, in red */
+body.remembered .gw { opacity: 1; color: #b3261e; }
+body.remembered .gc::before { content: attr(data-o); color: #b3261e; }
+#remember { position: fixed; top: 12px; right: 12px; z-index: 9999; font: 600 1rem Georgia, serif; padding: .5rem 1rem; border: 0; border-radius: 999px; background: #14262e; color: #fff; cursor: pointer; }
+#remember:focus-visible, #backlink:focus-visible { outline: 3px solid #b3261e; outline-offset: 2px; }
+#backlink { position: fixed; bottom: 12px; left: 12px; z-index: 9999; background: #fff; padding: .3rem .6rem; font: .9rem Georgia, serif; color: #14262e; }
+@media print { #remember, #backlink { display: none; } }

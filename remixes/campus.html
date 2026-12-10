@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Lede: Campus Edition
+Adaptation Copyright (c) 2026 Brianna Stewart
+Adapted from "Lede" by Nick Montfort
+Original: https://nickm.com/poems/lede.html
+
+Original work: Lede
+Copyright (c) 2012 Nick Montfort , nickm.com
+
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved. This file is offered as-is,
+without any warranty.
+
+Statement: I set this in a college and sports world, adding new word lists themed around college and sports life, a new "aftermath" slot that adds a second sentence to each story, a shorter scrolling feed, and new colors.
+-->
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#f3f1e7;color:#000;margin:0 0 0 24pt;font-family:Optima,sans-serif;font-size:13pt;line-height:1.5}
+a{color:#117;text-decoration:none}
+#credit{float:right;background:#cfd8c0;margin-left:6px;border-left:thin #000 solid;border-bottom:thin #000 solid;padding:6px}
+</style>
+<script>
+var t=0;
+var absurd_situation=["waiting in line at the dining hall","doing laundry at 2 a.m.","missing the shuttle to the courts","restringing a racket in the locker room","sitting through a group project meeting","hunting for parking on move-in day","refilling a water bottle between sets","walking to an 8 a.m. class","cramming for a midterm","standing in line at the bookstore","sitting through a fire drill"];
+var sad_descriptor=["a sleep-deprived","a homesick","an overcommitted","a caffeinated","a slightly lost","an undefeated","a sunburned","an overly optimistic","a chronically late","a broke","a competitive"];
+var hometown=["Texan","Ohioan","Floridian","Nigerian","Brazilian","Canadian","Swedish","Korean","Australian","Jamaican","Virginian","Mainer"];
+var campus_role=["freshman","sophomore","transfer student","senior","team captain","assistant coach","resident assistant","visiting professor"];
+var silly_character=["a tennis ball","a giant eagle","a campus tour guide","a vending machine","a ninja","a library book","a traffic cone","a referee","a robot","a houseplant","a scoreboard"];
+var interact_with=["high-five","serenade","coach","quiz","wave to","hand flyers to","cheer for","interview","applaud","bow to","give pep talks to"];
+var aftermath=["It did not go well.","The dining hall has banned it since.","Campus security was called.","Nobody in the stands was surprised.","The coach declined to comment.","It was the best idea of the semester.","Classes were not canceled.","A group chat was started.","The line judge ruled it in.","Witnesses described the mood as electric."];
+function rand_range(max){return Math.floor(Math.random()*(max+1));}
+function fresh(array){
+  var index=rand_range(array.length-2)+1,selection=array[index];
+  array[index]=array[0];
+  array[0]=selection;
+  return selection;
+}
+function story(){
+  var last,lede,main=document.getElementById('main');
+  if(t<=8){t+=1;}else{main.removeChild(main.firstChild);}
+  last=document.createElement('div');
+  last.appendChild(document.createElement('br'));
+  lede="While "+fresh(absurd_situation)+", "+fresh(sad_descriptor)+" "+fresh(hometown)+" "+fresh(campus_role)+" had an idea: Why not dress as "+fresh(silly_character)+" and "+fresh(interact_with)+" people? "+fresh(aftermath);
+  last.appendChild(document.createTextNode(lede));
+  main.appendChild(last);
+}
+function produce_stories(){story();setInterval(story,4000);}
+</script>
+<title>Lede: Campus Edition</title>
+</head>
+<body onload="produce_stories();">
+<div id="credit"><div><br>Lede: Campus Edition<br>Adapted by Brianna Stewart<br>Based on <a href="https://nickm.com/poems/lede.html">Lede</a><br><a href="http://nickm.com">Nick Montfort</a></div></div>
+<div id="main"></div>
+<div class="remix-nav"><a href="index.html">All remixes</a> | <a href="../">Portfolio</a></div>
+</body>
+</html>

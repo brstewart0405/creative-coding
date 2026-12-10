@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be More Positive, Going Round</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<style>
+body{margin:0;background:#fdfaf3;font-family:Georgia,serif;overflow:hidden}
+form{position:fixed;top:12px;left:12px;display:flex;gap:8px;z-index:2}
+input{font:1rem Georgia,serif;padding:.4rem .6rem;border:1px solid #28285a;background:#fff;border-radius:4px;width:min(60vw,260px)}
+button{font:1rem Georgia,serif;padding:.4rem .8rem;border:0;background:#28285a;color:#fff;border-radius:4px;cursor:pointer}
+a.back{position:fixed;bottom:12px;left:12px;color:#28285a;font-size:.9rem}
+:focus-visible{outline:3px solid #c83c5a;outline-offset:2px}
+</style>
+</head>
+<body>
+<form id="f"><label for="p" class="sr" style="position:absolute;left:-999px">Your phrase</label>
+<input id="p" value="be more positive" maxlength="40"><button>Spin it</button></form>
+<a class="back" href="../">Back to portfolio</a>
+<script>
+let phrase = "be more positive";
+let repeats = 12;
+let spin = 0;
+let grow = 0;
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  phrase = document.getElementById("p").value.trim() || "be more positive";
+  grow = 0;
+});
+
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  textFont("Georgia");
+  textAlign(CENTER, CENTER);
+}
+function windowResized() { resizeCanvas(windowWidth, windowHeight); }
+
+function draw() {
+  background(253, 250, 243);
+  translate(width / 2, height / 2);
+  const s = min(width, height) / 700;
+  if (!calm) spin += 0.12;
+  grow = min(grow + 0.08, repeats);
+  for (let i = 0; i < repeats; i++) {
+    if (i > grow) break;
+    push();
+    rotate(radians(i * 45 + spin));
+    translate(i * 18 * s, 0);
+    rotate(radians(90));
+    textSize((10 + i * 1.4) * s * 1.6);
+    fill(lerpColor(color(40, 40, 90), color(200, 60, 90), i / repeats));
+    noStroke();
+    text(phrase, 0, 0);
+    pop();
+  }
+}
+</script>
+</body>
+</html>
